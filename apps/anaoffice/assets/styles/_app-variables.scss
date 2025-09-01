@@ -1,0 +1,36 @@
+@use 'sass:color';
+
+$ana-color: #000;
+$primary-color: color.scale($ana-color, $lightness: -40%);
+
+$setek-color: #AAC93E;
+$setek-bgcolor: #26283B;
+$setek-bgcolor-dark: #1A1C30;
+$setek-bgcolor-button: #AAC93E;
+
+$vera-color: #75DB68;
+$vera-bgcolor: #13201C;
+$vera-bgcolor-dark: #061410;
+$vera-bgcolor-button: #75DB68;
+
+$casino-color: #4873B5;
+$casino-bgcolor: #131821;
+$casino-bgcolor-dark: #060C15;
+$casino-bgcolor-button: #66B6F6;
+
+
+$btn-bgcolor-other: #efefef;
+$btn-color-other: #666;
+
+
+$font-primary: 'Mulish', sans-serif;
+$font-size-base: 12px;
+$line-height-base: 1;
+
+$auth-max-width: 748px;
+$auth-padding: 24px;
+
+$color-success: #07bc0c;
+$color-error: #e74c3c;
+$color-info: #3498db;
+$color-warning: #f1c40f;

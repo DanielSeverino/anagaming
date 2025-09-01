@@ -1,0 +1,22 @@
+@use '../variables' as v;
+@use '../mixins' as m;
+
+/* Regras do componente dentro da layer components */
+@layer menus {
+    .ui-menu > button
+    {
+      padding: 0px;
+      border-radius: 0px;
+      background-color: transparent;
+      color: #000;
+      letter-spacing: 1px;
+      font-family: inherit;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 12px;
+      line-height: 1.375rem;
+      letter-spacing: 0.09375rem !important;
+      text-transform: uppercase !important;
+      white-space: nowrap;
+    }
+}

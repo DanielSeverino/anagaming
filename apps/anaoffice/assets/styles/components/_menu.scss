@@ -1,0 +1,273 @@
+@use '../app-variables.scss' as *;
+@use 'sass:color';
+
+@layer layout {
+    
+  #mainContent {
+    grid-template-columns: 72px 1fr;
+  }
+
+  #logo-sq{
+      display: block;
+      width: 100%;
+      height: 70px;
+      border-bottom: 0.8px solid color.scale($primary-color, $lightness: +10%);
+    }
+    
+  #logo-sq img{
+    display: block;
+    margin: auto;
+    padding: 0;
+    margin-top: -15px;
+  }
+
+  .main-menu
+  {
+    width: 72px;
+  }
+
+  .main-menu a 
+  {
+    font-weight: 400;
+  }
+
+  .sq-menu
+  {
+      height: 100vh;
+      width: 72px;
+      background: linear-gradient(180deg, $primary-color  0%, color.scale($primary-color, $lightness: +15%)  100%);
+      background: linear-gradient(180deg, color.scale($primary-color, $lightness: +15%)  0%, $primary-color  100%);
+      box-shadow: 0 3px 3px #c554301a;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 95;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+  }
+
+  .menu-link,
+  .main-menu > li a{
+    color: var(--color-white);
+    font-size: 10px;
+    line-height: 1.375rem;
+    letter-spacing: .09375rem !important;
+  }
+
+
+  .sub-menu li a
+  {
+    font-weight: 400;
+    padding-left: 20px;
+  }
+
+  .sub-menu li
+  {
+    padding: 11px 0; 
+    &:hover{
+      background-color: color.scale($primary-color, $lightness: +10%);
+    }
+  }
+
+  .main-menu > li
+  {
+    text-align: center;
+  }
+
+  .sq-menu > :nth-child(2)
+  {
+    width: 72px;
+  }
+    
+  .main-menu > li:not(.item-has-childrenopen)
+  {
+    padding: 10px 0; 
+    border-left: 3px solid transparent;
+    &:hover{
+      background-color: color.scale($primary-color, $lightness: +10%);
+    }
+  }
+
+  .main-menu > li.selected,
+  .main-menu > li.open
+  {
+    border-left: 3px solid color.scale($vera-color, $lightness: +45%);
+  }
+
+  .main-menu > li.selected a,
+  span.selected{
+    color: color.scale($vera-color, $lightness: +40%);
+  }
+
+  .ReactCollapse--collapse{
+    position: absolute;
+    margin-left: 70px;
+    margin-top: -42px;
+    text-align: left;
+    background-color: color.scale($primary-color, $lightness: -0%);
+  }
+
+
+  @media only screen and (min-width: 1460px) {
+    #mainContent {
+      grid-template-columns: 240px 1fr;
+    }
+    .sq-menu {
+        background-color: var(--primary-color);
+        
+        width: 240px;
+    }
+
+    .main-menu
+    {
+    width: 240px;
+    }
+
+    
+  .main-menu > li:not(.item-has-childrenopen)
+  {
+    padding: 10px 0; 
+    border-left: 3px solid transparent;
+    &:hover{
+      background-color: color.scale($primary-color, $lightness: +10%);
+    }
+  }
+
+  .main-menu > li:is(.item-has-childrenopen)
+  {
+    padding: 10px 0; 
+    border-left: 3px solid transparent;
+  }
+  .menu-link
+  {
+    margin-left:20px;
+    padding: 8px 0; 
+  }
+  .menu-link,
+  .main-menu > li a{
+    display: flex;
+    flex-direction: row;
+    color: var(--color-white);
+    font-size: 14px;
+    padding: 0 8px;
+  }
+
+
+  .sub-menu li a
+  {
+    font-weight: 400;
+    padding-left: 20px;
+  }
+
+  .sub-menu li
+  {
+    padding: 11px 0; 
+    &:hover{
+      background-color: color.scale($primary-color, $lightness: +10%);
+    }
+  }
+
+  .menu-link > span,
+  .main-menu > li > a > span
+  {
+    font-size: 18px;
+    width: 28px;
+  }
+
+  .main-menu > li a div{
+      padding-left: 10px;
+  }
+
+  .div-arrow svg
+  {
+    width: 15px;
+    font-size: 1px;
+  }
+
+    .menu-link :nth-child(2)
+  {
+    text-align: left;
+    padding-left: 5px;
+    width: calc(100% - 48px)
+  }
+
+  .sq-menu > :nth-child(2)
+  {
+    width: 240px;
+  }
+
+  .main-menu > li.selected,
+  .main-menu > li.open
+  {
+    border-left: 3px solid color.scale($vera-color, $lightness: +45%);
+  }
+
+  .ReactCollapse--collapse{
+    position: absolute;
+    margin-left: 237px;
+    margin-top: -44px;
+    text-align: left;
+    background-color: color.scale($primary-color, $lightness: -0%);
+  }
+    
+  }
+
+
+  @media only screen and (max-width: 1440px) {
+    #logo-sq img{
+      margin: 5px auto;
+      margin-top: -10px;
+    }
+
+    .menu-link > span,
+    .main-menu > li > a > span
+    {
+      display: block;
+      margin: auto;
+      font-size: 16px;
+      width: 28px;
+    }
+
+    .menu-link > span svg,
+    .main-menu > li > a > span svg
+    {
+      margin: auto;
+    }
+
+    .menu-link > span svg
+    {
+      margin-bottom: 5px;
+    }
+
+    .menu-link :nth-child(3)
+    {
+      float:right;
+      margin-top: -20px
+    }
+      
+    .main-menu > li:first-of-type
+    {
+      padding: 0;
+      
+    }
+    .main-menu > li:first-of-type a
+    {
+      display: block;
+    }
+
+    .main-menu > li:is(.item-has-children) > .menu-link
+    {
+      margin-left: -5px;
+    }
+
+    .menu-link,
+    .main-menu > li a{
+      color: var(--color-white);
+      font-size: 10px;
+      line-height: 10.5px;
+      letter-spacing: .0rem !important;
+    }
+
+  }
+}

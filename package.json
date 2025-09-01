@@ -1,0 +1,27 @@
+{
+  "name": "anagaming",
+  "private": true,
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "dependencies": {
+    "@anagaming/ui-components": "workspace:*",
+    "@pinia/nuxt": "^0.11.2"
+  },
+  "devDependencies": {
+    "cpx": "^1.5.0",
+    "sass": "^1.91.0"
+  },
+  "scripts": {
+    "dev": "pnpm -C apps/backoffice dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r exec eslint .",
+    "lint:fix": "pnpm -r exec eslint . --fix",
+    "test": "pnpm -r test",
+    "postinstall": "pnpm -r --filter \"./packages/*\" run build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.15.0"
+}

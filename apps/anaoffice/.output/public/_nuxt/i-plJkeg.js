@@ -1,0 +1,1 @@
+import{u as o}from"./D0sR7s5Y.js";import{v as t,x as s,c as n,o as a}from"./BfP25dB2.js";const c={id:"home"},l=t({__name:"index",setup(r){const{setTitle:e}=o();return s(()=>e("Visão geral")),(i,_)=>(a(),n("section",c))}});export{l as default};

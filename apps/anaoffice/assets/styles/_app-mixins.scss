@@ -1,0 +1,25 @@
+@mixin transition($args...) {
+  transition: $args;
+  -webkit-transition: $args;
+}
+
+@mixin flex-center($dir: row, $justify: center, $align: center) {
+  display: flex;
+  flex-direction: $dir;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+@mixin scrollbar($color: var(--primary-color), $track: rgba(102,110,122,.4)) {
+  &::-webkit-scrollbar {
+    width: .375rem;
+    height: .375rem;
+  }
+  &::-webkit-scrollbar-track {
+    background: $track;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: $color;
+    @include transition(all .5s);
+  }
+}

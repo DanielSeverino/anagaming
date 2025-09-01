@@ -1,0 +1,40 @@
+{
+  "name": "@anagaming/ui-components",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./dist/module.mjs",
+  "exports": {
+    ".": "./src/module.ts",
+    "./styles/*": "./src/styles/*",
+    "./index.css": "./dist/index.css"
+  },
+  "files": [
+    "src"
+  ],
+  "sideEffects": [
+    "*.css",
+    "*.scss",
+    "./src/styles/*"
+  ],
+  "peerDependencies": {
+    "nuxt": "^3.11.0 || ^4",
+    "vue": "^3.4.0",
+    "@anagaming/icons": "workspace:*",
+    "@iconify/vue": "^4.1.2"
+  },
+  "devDependencies": {
+    "@nuxt/kit": "^3.11.0",
+    "@nuxt/schema": "^4.0.3",
+    "@types/node": "^24.3.0",
+    "sass": "^1.77.0",
+    "typescript": "^5.4.0",
+    "@anagaming/icons": "workspace:*",
+    "@iconify/vue": "^4.1.2"
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build:css": "sass --no-source-map src/styles/index.scss dist/index.css",
+    "build": "pnpm run clean && tsc -p tsconfig.json && pnpm run build:css",
+    "dev": "pnpm run build -w"
+  }
+}

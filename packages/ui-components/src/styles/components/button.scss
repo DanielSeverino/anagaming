@@ -1,0 +1,28 @@
+@use '../variables' as v;
+@use '../mixins' as m;
+
+/* Regras do componente dentro da layer components */
+@layer components {
+  button{
+      padding: 12px 10px;
+      border-radius: 4px;
+      background-color: var(--primary-color);//#771717;
+      color: var(--color-white);
+      letter-spacing: 1px;
+      font-family: inherit;
+      font-weight: 700;
+      font-style: normal;
+      font-size: 12px;
+      line-height: 1.375rem;
+      letter-spacing: .09375rem !important;
+      text-transform: uppercase !important;
+      white-space: nowrap;
+      min-width: 100%;
+  }
+
+  @media (min-width: 1024px) {
+     button{
+      max-width: 13rem;
+    }
+  }
+}

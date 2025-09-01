@@ -1,0 +1,1 @@
+import{c as o,o as s,l as a}from"./BfP25dB2.js";const l=["disabled"],r={__name:"Button",props:{disabled:Boolean},setup(e){return(t,n)=>(s(),o("button",{disabled:e.disabled,type:"submit"},[a(t.$slots,"default")],8,l))}};export{r as _};

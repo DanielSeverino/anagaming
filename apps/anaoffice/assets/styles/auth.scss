@@ -1,0 +1,147 @@
+@use './app-variables' as av;
+@use './app-mixins' as mx;
+@use 'basic';
+
+@layer layout {
+  #__nuxt {
+    align-items: flex-start;
+    height: 100%;
+    background: var(--color-white);
+  }
+
+  #auth {
+    width: 100%;
+    background-color: var(--color-white);
+    height: auto;
+    position: relative;
+    padding: av.$auth-padding;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    flex-basis: 0%;
+    align-items: center;
+    box-sizing: border-box;
+  }
+
+  #auth > div {
+    width: 100%;
+    height: auto;
+    max-width: av.$auth-max-width;
+    position: relative;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+  }
+
+  .auth-header {
+    width: 100%;
+    height: auto;
+    margin-bottom: 8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .auth-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+
+    p {
+      font-style: normal;
+      font-weight: 400;
+      font-size: .84375rem;
+      line-height: 150%;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 {
+      display: block;
+      position: relative;
+      font-size: 1.5rem;
+      line-height: 1.65rem;
+      font-weight: 400;
+      letter-spacing: -0.0625rem;
+      text-align: left;
+      margin-bottom: .75rem;
+      color: #40444d;
+    }
+  }
+
+  .auth-place {
+    position: relative;
+  }
+
+  @media (min-width: 600px) {
+    #auth {
+      padding: 24px 60px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: .938rem;
+    }
+
+    #__nuxt {
+      background-color: transparent;
+      background-image: url('/images/main.png');
+      background-origin: content-box;
+      background-repeat: no-repeat;
+      background-position: 100% center;
+      align-items: flex-start;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    #auth {
+      align-items: flex-start;
+      height: 100%;
+      background-color: #fff;
+      padding: 60px 60px 24px 158px;
+      max-width: calc(100% - 756px);
+    }
+
+    .auth-header {
+      margin-bottom: 48px;
+      align-self: flex-start;
+    }
+
+    .auth-content {
+      flex: unset;
+      margin-bottom: 3rem;
+      justify-content: flex-end;
+
+      .h-icon-left {
+        margin-bottom: 20px;
+
+        svg {
+          float: left;
+          color: #999;
+          font-size: 12px;
+          margin-top: 15px;
+          margin-right: 5px;
+        }
+      }
+
+      p {
+        font-size: 15px;
+        color: rgb(102, 110, 122);
+      }
+
+      h1 {
+        font-size: 36px;
+        line-height: 2.5rem;
+        margin-bottom: 1.5rem;
+      }
+    }
+
+    .auth-label {
+      transform: translateY(116%);
+    }
+  }
+}

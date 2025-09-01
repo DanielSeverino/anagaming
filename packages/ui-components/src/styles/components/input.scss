@@ -1,0 +1,51 @@
+@use 'sass:color';
+@use '../variables' as v;
+
+@layer components {
+  input[type=text]:focus,
+  input[type=number]:focus,
+  input[type=password]:focus,
+  textarea:focus {
+    border-bottom: none;
+  }
+
+  .i-eye {
+    width: 24px;
+    height: 24px;
+    position: absolute;
+    right: v.$space-3;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 11;
+    cursor: pointer;
+
+    svg {
+      color: var(--primary-color);
+      font-size: 24px;
+    }
+  }
+
+  .auth-label {
+    position: absolute;
+    left: v.$space-3;
+    color: var(--font-color-light);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.2em;
+    transform: translateY(77%);
+    transition: .2s all ease;
+    cursor: pointer;
+    pointer-events: none;
+    z-index: 10;
+  }
+
+  @media (min-width: 1024px) {
+    .auth-label {
+      transform: translateY(116%);
+    }
+
+    .auth-form-control input {
+      height: 48px;
+    }
+  }
+}
