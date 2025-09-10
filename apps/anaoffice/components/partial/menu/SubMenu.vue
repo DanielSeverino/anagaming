@@ -1,36 +1,39 @@
 <template>
-  <Transition name="collapse">
-    <ul v-if="activeSubmenu === i" class="sub-menu">
-      <li v-for="(subItem, j) in item.child" :key="j">
-        <div v-if="subItem?.multi_menu" @click.stop="toggleMultiMenu(j)"
-             :class="[activeMultiMenu === j ? 'selected' : 'not-selected', 'efeito-trans']">
-          <span :class="[activeMultiMenu === j ? 'selected' : 'not-selected', 'efeito-trans']"></span>
-          <span :class="[activeMultiMenu === j ? 'selected' : '']">{{ subItem.childtitle }}</span>
-          <span class="flex-none">
-            <span :class="['efeito-trans', activeMultiMenu === j ? 'efeito-rotation' : '']">
-              <Icons name="ph:caret-right" />
+  <Transition>
+    <div 
+    :class="activeSubmenu === i ? 'sub-menu-not-collapsed' : 'sub-menu-collapsed'"
+    >
+      <ul class="sub-menu">
+        <li v-for="(subItem, j) in item.child" :key="j">
+          <Icons icon="heroicons-outline:chevron-double-right" />
+          <div class="collapse-div" v-if="subItem?.multi_menu" @click.stop="toggleMultiMenu(j)"
+              :class="[activeMultiMenu === j ? 'selected' : 'not-selected', 'efeito-trans']">
+            
+            <span :class="[activeMultiMenu === j ? 'selected' : '']">{{ subItem.childtitle }}</span>
+            <span :class="['flex-none efeito-trans', activeMultiMenu === j ? 'efeito-rotation' : '']">
+              <Icons icon="ph:caret-right" />
             </span>
-          </span>
-        </div>
+          </div>
 
-        <Multilevel
-          v-if="subItem?.multi_menu"
-          :active-multi-menu="activeMultiMenu"
-          :j="j"
-          :sub-item="subItem"
-          :location-name="locationName"
-        />
+          <Multilevel
+            v-if="subItem?.multi_menu"
+            :active-multi-menu="activeMultiMenu"
+            :j="j"
+            :sub-item="subItem"
+            :location-name="locationName"
+          />
 
-        <NuxtLink v-else :to="subItem.childlink">
-          <span :class="[locationName === subItem.childlink ? 'selected' : 'not-selected', 'efeito-trans']">
-            <span :class="[locationName === subItem.childlink ? 'selected' : 'not-selected', 'efeito-trans']"></span>
-            <span :class="[locationName === subItem.childlink ? 'selected' : '']">
-              {{ subItem.childtitle }}
+          <NuxtLink v-else :to="subItem.childlink"> 
+            <span :class="[locationName === subItem.childlink ? 'selected' : 'not-selected', 'efeito-trans']">
+              <span :class="[locationName === subItem.childlink ? 'selected' : 'not-selected', 'efeito-trans']"></span>
+              <span :class="[locationName === subItem.childlink ? 'selected' : '']">
+                {{ subItem.childtitle }}
+              </span>
             </span>
-          </span>
-        </NuxtLink>
-      </li>
-    </ul>
+          </NuxtLink>
+        </li>
+      </ul>
+    </div>
   </Transition>
 </template>
 

@@ -1,6 +1,6 @@
 <template>
   <Transition name="collapse">
-    <ul v-if="activeMultiMenu === j">
+    <ul v-if="activeMultiMenu === j" class="sub-multilevel">
       <li v-for="(it, i) in subItem.multi_menu" :key="i">
         <NuxtLink :to="it.multiLink">
           <span :class="[locationName === it.multiLink ? 'selected' : 'not-selected', 'efeito-transicional']">

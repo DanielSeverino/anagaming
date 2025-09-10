@@ -1,1 +1,0 @@
-import{_ as s,c as o,o as n,a as e,l}from"./BfP25dB2.js";const r={},c={id:"auth"},d={className:"auth-content"};function _(a,t){return n(),o("main",c,[e("div",null,[t[0]||(t[0]=e("div",{className:"auth-header"},null,-1)),e("div",d,[l(a.$slots,"default")])])])}const u=s(r,[["render",_]]);export{u as default};

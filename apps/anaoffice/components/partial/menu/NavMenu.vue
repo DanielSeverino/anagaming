@@ -23,7 +23,9 @@
            @click="toggleSubmenu(i)">
         <span><Icons :icon="toIcon(item.icon)" /></span>
         <div>{{ item.title }}</div>
-        <div class="div-arrow"><Icons icon="heroicons-outline:chevron-right" /></div>
+        <div 
+        :class="['div-arrow efeito-trans', activeSubmenu === i  ? 'efeito-rotation' : '']"
+        ><Icons icon="heroicons-outline:chevron-right" /></div>
       </div>
 
       <Submenu
